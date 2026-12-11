@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Calorie Counter{% endblock %}
+
+{% block content %}
+    <h2>Welcome, {{ profile.name }}</h2>
+
+    <p>
+        <a href="{% url 'profile' %}">Profile</a> |
+        <a href="{% url 'add_food' %}">Add Food</a> |
+        <a href="{% url 'logout' %}">Logout</a>
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <h3>Today's Summary</h3>
+    <p>Required calories per day: <b>{{ bmr }}</b></p>
+    <p>Consumed today: <b>{{ total_consumed }}</b></p>
+
+    {% if is_over %}
+        <p>Extra consumed: <b>{{ difference }}</b></p>
+    {% else %}
+        <p>Remaining: <b>{{ difference }}</b></p>
+    {% endif %}
+
+    <p><i>{{ guideline }}</i></p>
+
+    <h3>Today's Food List</h3>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Item</th>
+            <th>Calorie</th>
+        </tr>
+        {% for food in today_foods %}
+        <tr>
+            <td>{{ food.item_name }}</td>
+            <td>{{ food.calorie }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No food added today</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+{% endblock %}

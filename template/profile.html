@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Calorie Counter{% endblock %}
+
+{% block content %}
+    <h2>Your Information</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+    <p>
+    <a href="{% url 'add_food' %}">Add Food</a>
+    <a href="{% url 'dashboard' %}">Dashboard</a> |
+    <a href="/logout/">Logout</a>
+</p>
+</body>
+</html>
+{% endblock %}
